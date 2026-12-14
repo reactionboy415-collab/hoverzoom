@@ -281,3 +281,18 @@
 }));
 
 // place any jQuery/helper plugins in here, instead of separate, slower script files.
+
+if (typeof hoverZoomPlugins !== 'undefined') {
+    hoverZoomPlugins.push({
+        name: 'eBay Seller Hub',
+        prepareImgLinks: function(callback) {
+            var res = [];
+            hoverZoom.urlReplace(res,
+                'img.orders-image-control__image[src*="ebayimg.com"]',
+                /s-l\d+\./,
+                's-l1600.'
+            );
+            callback($(res));
+        }
+    });
+}
